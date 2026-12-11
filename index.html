@@ -1,75 +1,109 @@
-<!doctype html>
-<html lang="so">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050505">
-<title>Security Alert</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>System Alert</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center}
-main{width:min(760px,100%);padding:22px 18px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:14px}
-.brand{color:#ff3030;font-weight:900;letter-spacing:2px}.pill{border:1px solid #b21d1d;color:#ff4242;padding:6px 10px;border-radius:20px;font-size:12px}
-h1{color:#ff2929;text-align:center;font-size:clamp(28px,7vw,46px);margin:34px 0 8px;text-shadow:0 0 18px #9b0000}
-.sub{text-align:center;color:#bbb;margin:0 0 24px}
-.timer{text-align:center;font-size:42px;font-weight:800;color:#ff3333;font-variant-numeric:tabular-nums;margin:18px 0}
-.panel{border:1px solid #5e1717;background:#100707;border-radius:12px;padding:15px}
-.panelhead{color:#ff5555;font-weight:bold;margin-bottom:12px}
-#feed{height:300px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
-.alert{color:#ff4242;border-left:3px solid #f22;background:#260909;padding:10px 12px;font-size:14px;animation:appear .25s ease}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.bar{height:8px;background:#292929;border-radius:10px;overflow:hidden;margin-top:18px}.bar span{display:block;height:100%;width:0;background:#e22;transition:width .5s}
-.note{font-size:12px;color:#777;text-align:center;margin-top:20px}
-#start,#again{display:block;margin:25px auto 0;background:#c91515;color:white;border:0;border-radius:8px;padding:14px 24px;font-size:16px;font-weight:bold}
-#finish{display:none;text-align:center;padding:30px 10px}#finish h2{color:#55e889;font-size:32px}
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;background:#000;color:red;
+ font-family:monospace;touch-action:none;
+}
+body{
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+}
+#screen{
+ width:100%;height:100dvh;
+ background:#000;padding:20px;
+ display:flex;flex-direction:column;
+ justify-content:center;overflow:hidden;
+}
+h1{
+ font-size:35px;color:red;
+ text-shadow:0 0 15px red;
+ animation:blink .5s infinite;
+}
+#timer{font-size:48px;color:#ff0000;margin:15px}
+#messages{
+ height:40%;overflow:hidden;
+ color:#ff3333;font-size:15px;
+ line-height:1.8;text-align:left;
+}
+.warning{animation:flash .3s infinite}
+@keyframes blink{50%{opacity:.35}}
+@keyframes flash{50%{opacity:.2}}
+#start{
+ background:#000;color:red;border:2px solid red;
+ padding:15px;font-size:18px;
+}
+#finish{display:none;color:red;font-size:24px}
 </style>
 </head>
 <body>
-<main>
- <div class="top"><div class="brand">⚠ SECURITY CENTER</div><div class="pill">SIMULATION</div></div>
- <section id="play">
-  <h1>SECURITY ALERT</h1>
-  <p class="sub">Baaritaan amni oo muuqaal ah ayaa bilaabanaya...</p>
-  <div class="timer" id="timer">03:00</div>
-  <div class="panel">
-   <div class="panelhead">● ALERT LOG — DEMO</div>
-   <div id="feed"><div class="alert">[SYSTEM] Diyaarinta muuqaalka baaritaanka...</div></div>
-   <div class="bar"><span id="progress"></span></div>
-  </div>
-  <button id="start">BILAAB BAAARITAANKA</button>
-  <p class="note">Muuqaal kaftan ah — ma baarayo ama ma gelayo telefoonka.</p>
- </section>
- <section id="finish"><h2>😂 WAA LAGU KAFTAMAY!</h2><p>Telefoonkaagu waa nabad. Waxba lagama gelin, xogna lama ururin.</p><button id="again">MAR KALE</button></section>
-</main>
+<div id="screen">
+ <h1 class="warning">⚠ SYSTEM WARNING ⚠</h1>
+ <div id="timer">03:00</div>
+ <div id="messages"></div>
+ <div id="finish">
+  😂 SYSTEM HACKED!<br><br>
+  JUST A PRANK!<br><br>
+  YOUR PHONE IS SAFE ❤️
+ </div>
+ <button id="start" onclick="goFull()">START FULLSCREEN</button>
+</div>
+
 <script>
-const messages=[
-"⚠ DIGNIIN: Hawl aan la aqoon ayaa la matalayaa...",
-"⚠ ALERT: Nidaamka muuqaalka ayaa shaqaynaya...",
-"⚠ CHECK: Xiriirka internetka — lama baarayo (DEMO)",
-"⚠ DIGNIIN: Tani waa jilitaan amni oo shaashadda kaliya ah.",
-"⚠ SCAN: Faylal tusaale ah ayaa la tirinayaa...",
-"⚠ ALERT: Fariin digniin ah ayaa shaashadda lagu daray.",
-"⚠ CHECK: Ogolaansho telefoon lama codsan.",
-"⚠ DIGNIIN: Baaritaanka jilitaanka ayaa socda...",
-"⚠ SYSTEM: Wax xog ah lama akhrinayo ama lama dirayo.",
-"⚠ ALERT: Sugitaanka dhammaadka muuqaalka..."
+let seconds=180;
+const warnings=[
+"WARNING: SECURITY BREACH DETECTED",
+"SCANNING SYSTEM...",
+"ACCESS DENIED",
+"FIREWALL ALERT",
+"UNKNOWN CONNECTION DETECTED",
+"ENCRYPTION SIMULATION RUNNING",
+"CRITICAL SYSTEM WARNING",
+"CHECKING DEVICE SECURITY...",
+"SIMULATED HACK IN PROGRESS",
+"ALERT! ALERT! ALERT!"
 ];
-let interval=null,elapsed=0;
-const feed=document.getElementById('feed'),timer=document.getElementById('timer'),progress=document.getElementById('progress');
+
+function goFull(){
+ document.documentElement.requestFullscreen?.().catch(()=>{});
+ document.getElementById("start").style.display="none";
+}
+
 function addMessage(){
- const d=document.createElement('div');d.className='alert';
- const stamp=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
- d.textContent='['+stamp+'] '+messages[Math.floor(Math.random()*messages.length)];
- feed.appendChild(d);while(feed.children.length>9)feed.removeChild(feed.firstChild);
+ let box=document.getElementById("messages");
+ let p=document.createElement("div");
+ p.textContent="> "+warnings[Math.floor(Math.random()*warnings.length)];
+ box.prepend(p);
+ while(box.children.length>12)box.lastChild.remove();
 }
-function finish(){clearInterval(interval);document.getElementById('play').style.display='none';document.getElementById('finish').style.display='block'}
-function start(){
- elapsed=0;feed.innerHTML='';document.getElementById('play').style.display='block';document.getElementById('finish').style.display='none';
- document.getElementById('start').disabled=true;document.getElementById('start').textContent='BAARITAANKU WUU SOCDAA...';
- addMessage();
- interval=setInterval(()=>{elapsed++;let left=180-elapsed;timer.textContent='0'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');progress.style.width=(elapsed/180*100)+'%';if(elapsed%4===0)addMessage();if(elapsed>=180)finish()},1000);
-}
-document.getElementById('start').addEventListener('click',start);
-document.getElementById('again').addEventListener('click',()=>{document.getElementById('start').disabled=false;document.getElementById('start').textContent='BILAAB BAAARITAANKA';timer.textContent='03:00';progress.style.width='0';start()});
+
+const timer=setInterval(()=>{
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ if(seconds<=0){
+ clearInterval(timer);
+ document.getElementById("messages").style.display="none";
+ document.getElementById("timer").style.display="none";
+ document.getElementById("finish").style.display="block";
+ document.querySelector("h1").style.display="none";
+ }
+},1000);
+
+setInterval(addMessage,350);
+addMessage();
+
+document.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+document.addEventListener("contextmenu",e=>e.preventDefault());
 </script>
-</body></html>
+</body>
+</html>
